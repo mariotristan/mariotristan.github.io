@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="refresh" content="1; url=https://mariotristan.github.io/personal-site-2027/">
+    <meta http-equiv="refresh" content="3; url=https://mariotristan.github.io/personal-site-2027/">
     <title>Redirecting to Mario Tristan's site</title>
     <style>
       body {
@@ -52,8 +52,33 @@
         }
       }
 
+      .loading-indicator {
+        width: 8rem;
+        height: 0.25rem;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #57413e;
+      }
+
+      .loading-indicator::after {
+        content: "";
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: inherit;
+        background: #c5dcff;
+        animation: loading 1.4s ease-in-out infinite alternate;
+      }
+
+      @keyframes loading {
+        from { transform: translateX(0); }
+        to { transform: translateX(150%); }
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .image-frame img.loaded {
+        .image-frame img.loaded,
+        .loading-indicator::after {
           animation: none;
         }
       }
@@ -72,7 +97,8 @@
       <div class="image-frame">
         <img src="designer-optimized.jpg" width="1536" height="1024" alt="An illustrated workspace with Mario and AI assistants" onload="this.classList.add('loaded')">
       </div>
-      <p>Taking you to the new site. <a href="https://mariotristan.github.io/personal-site-2027/">Continue to the site</a>.</p>
+      <p>Opening Mario's site... <a href="https://mariotristan.github.io/personal-site-2027/">Continue to the site</a>.</p>
+      <div class="loading-indicator" aria-hidden="true"></div>
     </main>
   </body>
 </html>
