@@ -1,47 +1,78 @@
-<html>
-	<meta http-equiv="refresh" content="1; url=https://mariotristan.github.io/personal-site-2027/" />
+<!doctype html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="1; url=https://mariotristan.github.io/personal-site-2027/">
+    <title>Redirecting to Mario Tristan's site</title>
     <style>
-		body {
-		  background: #080000;
-		  margin: 0;
-		}
-		
-		.content {
-		  width: 100%;
-		  min-height: 100vh;
-		  box-sizing: border-box;
-		  margin: 0;
-		  background: rgb(7, 0, 0);
-		  padding: 10px;
-		}
+      body {
+        margin: 0;
+        background: #080000;
+        color: #fff;
+        font-family: system-ui, sans-serif;
+      }
 
-		
-.a {
-    
-	animation: pulse 1s linear infinite;
-}
+      main {
+        box-sizing: border-box;
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        gap: 1rem;
+        padding: 1rem;
+        text-align: center;
+      }
 
-@-webkit-keyframes "pulse" {
-0% {
- -webkit-transform: scale(1.1);
- transform: scale(1.1);
-}
-50% {
--webkit-transform: scale(0.8);
-transform: scale(0.8);
-}
-100% {
- -webkit-transform: scale(1);
-transform: scale(1);
-}
-}
-		</style>
+      .image-frame {
+        width: min(100%, 70rem);
+        margin: 0 auto;
+        background: #211715;
+        border-radius: 0.75rem;
+        overflow: hidden;
+      }
+
+      .image-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .image-frame img.loaded {
+        animation: reveal 700ms ease-out both;
+      }
+
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: scale(1.02);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .image-frame img.loaded {
+          animation: none;
+        }
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: #c5dcff;
+      }
+    </style>
   </head>
-  <body bgcolor="black"  >
-	
-<div class="content">
-	<img class="a" src="https://mariotristan.github.io/Designer (17).png" />
-</div>
+  <body>
+    <main>
+      <div class="image-frame">
+        <img src="designer-optimized.jpg" width="1536" height="1024" alt="An illustrated workspace with Mario and AI assistants" onload="this.classList.add('loaded')">
+      </div>
+      <p>Taking you to the new site. <a href="https://mariotristan.github.io/personal-site-2027/">Continue to the site</a>.</p>
+    </main>
   </body>
 </html>
